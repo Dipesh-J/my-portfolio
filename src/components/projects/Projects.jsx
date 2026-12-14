@@ -1,75 +1,60 @@
-import React from "react";
+import { useState } from "react";
+import { motion } from "motion/react";
+import { ArrowUpRight, CodeXml, Grid2X2 } from "lucide-react";
+import { SectionTitle } from "../UI";
+import { boardSource, pixelSource } from "../../source";
+import ChessGame from "../chess/ChessGame";
+import Piece from "../chess/Piece";
+import Pixel from "./Pixel";
 import "./projects.css";
-import IMG1 from '../../assets/project1.jpg'
-import IMG2 from '../../assets/project2.jpg'
-import IMG3 from '../../assets/project3.jpg'
-import IMG4 from '../../assets/project4.png'
-import IMG5 from '../../assets/project5.jpg'
 
-const data = [
+const tracks = [
   {
-    id: 1,
-    image: IMG1,
-    title: "Blogging-Site",
-    github: "https://github.com/Dipesh-J/Project-Blogging-Site",
+    name: "Chess", Demo: ChessGame, source: boardSource,
+    icon: <Piece type="n" color="w" />,
+    notes: <>The board supports touch, drag and keyboard controls. <a href="https://github.com/d3xvn/pawn" rel="noreferrer" target="_blank">Pawn<ArrowUpRight size={14} aria-hidden="true" /></a> plays against you. <a href="https://github.com/nmrugg/stockfish.js/tree/v19.0.2" rel="noreferrer" target="_blank">Stockfish<ArrowUpRight size={14} aria-hidden="true" /></a> finds hints on your device.</>,
   },
   {
-    id: 2,
-    image: IMG2,
-    title: "Open-to-Intern",
-    github: "https://github.com/Dipesh-J/Project-Open-to-Intern",
-  },
-  {
-    id: 3,
-    image: IMG3,
-    title: "BooksManagement",
-    github: "https://github.com/Dipesh-J/Project-Books-Management",
-  },
-  {
-    id: 4,
-    image: IMG4,
-    title: "Url-Shortner",
-    github: "https://github.com/Dipesh-J/project-url-shortner",
-  },
-  {
-    id: 5,
-    image: IMG5,
-    title: "Ecommerce-Website",
-    github: "https://github.com/Dipesh-J/Project-Ecommerce-Website",
+    name: "Pixel studio", Demo: Pixel, source: pixelSource,
+    icon: <Grid2X2 size={17} aria-hidden="true" />,
+    notes: "Each stroke edits a draft. Lifting your finger adds one entry to the history, even if you painted dozens of pixels.",
   },
 ];
 
-function Projects() {
+export default function Projects({ selected, onSelect }) {
+  const [inspect, setInspect] = useState(false);
+  const track = tracks[selected];
+
   return (
-    <section id="projects">
-      <h5>My Recent Work</h5>
-      <h2>Back-end Projects</h2>
-      <div className="container project__container">
-        {data.map(({ id, image, title, github }) => {
-          return (
-            <article key={id} className="project__item">
-              <div className="project__item-image">
-                <a href={github} target="_blank" rel="noreferrer">
-                <img src={image} alt={title} />
-                </a>
-              </div>
-              <h3>{title}</h3>
-              <div className="project__item-cta">
-                <a
-                  href={github}
-                  className="btn"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  Github
-                </a>
-              </div>
-            </article>
-          );
-        })}
+    <section className="wrap section" id="lab">
+      <SectionTitle title="Playground" />
+      <div className="workstation">
+        <div className="track-list">
+          <div className="track-buttons" role="group" aria-label="Playground demos">
+            {tracks.map(({ name, icon }, i) => (
+              <button key={name} aria-pressed={i === selected} onClick={() => onSelect(i)}>
+                {icon}{name}
+              </button>
+            ))}
+          </div>
+          <button className="text-button" aria-label={inspect ? "Hide source" : "View source"} aria-expanded={inspect} aria-controls="source"
+            onClick={() => setInspect(!inspect)}>
+            <CodeXml size={18} aria-hidden="true" />{inspect ? "Hide source" : "View source"}
+          </button>
+        </div>
+        <div className="source-panel" hidden={!inspect} id="source">
+          <p>{track.notes}</p>
+          <pre key={selected} tabIndex={0} aria-label={`${track.name} source code`}><code>{track.source}</code></pre>
+        </div>
+        <div className="instrument">
+          {tracks.map(({ Demo, name }, i) => (
+            <motion.div key={name} hidden={i !== selected} initial={false}
+              animate={{ opacity: i === selected ? 1 : 0 }} transition={{ duration: 0.17 }}>
+              <Demo active={i === selected} />
+            </motion.div>
+          ))}
+        </div>
       </div>
     </section>
   );
 }
-
-export default Projects;

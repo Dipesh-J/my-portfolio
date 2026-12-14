@@ -1,68 +1,30 @@
-# Dipesh Joshi - Portfolio
+# Dipesh Joshi | Portfolio
 
-A personal portfolio website built with React to showcase my skills, experience, and projects as a Software Developer.
+A React portfolio with a playable synthesizer, a chessboard, a pixel editor, work history, an interactive technology list, and a contact form.
 
-## Features
+## Local development
 
-- **About** - Learn more about me and my background
-- **Experience** - View my technical skills and expertise
-- **Projects** - Browse through my portfolio of projects
-- **Contact** - Get in touch with me
-- **CV Download** - Download my latest resume
+Use Node.js 22 and npm. Run `npm ci` to install the locked dependencies, then `npm start` to open the development server at [localhost:3000](http://localhost:3000).
 
-## Tech Stack
+| Command | Result |
+| --- | --- |
+| `npm test -- --watchAll=false --runInBand` | Runs the chess and pixel editor tests once |
+| `npm run build` | Builds the production site in `build/` |
+| `npm run standalone` | Builds the site and packages `design/sound-check.html` with local assets and chess engines |
 
-- React.js
-- React Router
-- React Bootstrap
-- React Icons
-- EmailJS for contact form
+The standalone file supports offline play. Sending a message through EmailJS and visiting external profiles require a connection.
 
-## Getting Started
+## Editing content
 
-### Prerequisites
+- Update work history, tool notes, social links, and sample testimonials in [src/content.js](src/content.js). Keep sample quotes labeled until real recommendations are available.
+- Replace [the resume](src/assets/Dipesh-Joshi-Resume.pdf) to update both downloads.
+- The synth uses Web Audio. The background and playground source views are generated from the implementation at build time.
+- Netlify publishes the `build/` directory from `master`. Keep the chess workers and their companion files together when serving the build.
 
-- Node.js (v14 or higher)
-- npm
+## Chess engines
 
-### Installation
+[Pawn](https://github.com/d3xvn/pawn) plays the opponent's moves after the initial setup. The [browser implementation and model](public/pawn) run in a Web Worker. See the [MIT license](public/pawn/LICENSE.txt).
 
-1. Clone the repository
-   ```bash
-   git clone https://github.com/Dipesh-J/my-portfolio.git
-   ```
+Hints start a separate [Stockfish.js 19 Lite](https://github.com/nmrugg/stockfish.js/tree/v19.0.2) worker on demand. Serve the WebAssembly file as `application/wasm`. See [source and build information](public/stockfish/SOURCE.txt) and [GPLv3](public/stockfish/COPYING.txt).
 
-2. Navigate to the project directory
-   ```bash
-   cd my-portfolio
-   ```
-
-3. Install dependencies
-   ```bash
-   npm install
-   ```
-
-4. Start the development server
-   ```bash
-   npm start
-   ```
-
-5. Open [http://localhost:3000](http://localhost:3000) to view it in your browser
-
-## Available Scripts
-
-### `npm start`
-
-Runs the app in the development mode. The page will reload when you make changes.
-
-### `npm run build`
-
-Builds the app for production to the `build` folder.
-
-### `npm test`
-
-Launches the test runner in the interactive watch mode.
-
-## Author
-
-**Dipesh Joshi** - Software Developer
+[Logo sources](public/logos/sources.txt) and [font licenses](src/assets/fonts) are included.

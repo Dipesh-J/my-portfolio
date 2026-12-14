@@ -1,0 +1,12 @@
+Company marks (retrieved from the respective company websites)
+https://www.scaler.com/storyblok-assets/f/290352327034910/190x40/762eb27df8/scaler-logo.svg
+https://www.dronahq.com/wp-content/uploads/2025/04/dronahq-logo.png
+https://docs.dronahq.com/img/dronahq-name-logo-light.svg
+https://functionup.org/fst.png
+https://cdn.prod.website-files.com/680e8cf49bf5c7568993a036/68105e228dad96121b072128_Away%20Logo%20Signal%20Orange%20(2).svg
+
+SVGs via Iconify
+csharp, leetcode and express — Devicon (MIT, see devicon-license.txt), https://github.com/devicons/devicon
+crewai, x via Simple Icons (CC0), https://github.com/simple-icons/simple-icons
+Other icons — SVG Logos (CC0), https://github.com/gilbarbara/logos
+All trademarks belong to their respective owners. No endorsement is implied.
