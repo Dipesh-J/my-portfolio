@@ -1,46 +1,49 @@
-import React from "react";
-import "./about.css";
-import dipesh from "../../assets/dipesh.jpg";
-import { FaAward } from "react-icons/fa";
-import { VscFolderLibrary } from "react-icons/vsc";
+import { ArrowUpRight } from "lucide-react";
+import { useRef, useEffect } from "react";
+import { animate, createDrawable } from "animejs";
+import { useInView, useReducedMotion } from "motion/react";
+import portrait from "../../assets/self2.jpeg";
+import { profiles } from "../../content";
+import { Logo, SectionTitle } from "../UI";
 
-function about() {
+function Scaler() {
+  const ref = useRef(null);
+  const visible = useInView(ref, { once: true });
+  const reduced = useReducedMotion();
+  useEffect(() => {
+    if (!visible || reduced) return;
+    const animation = animate(createDrawable(ref.current), {
+      draw: ["0 0", "0 1"], duration: 850, ease: "outQuad",
+    });
+    return () => animation.revert();
+  }, [visible, reduced]);
   return (
-    <section id='about'>
-      <h5>Get To Know</h5>
-      <h2>About Me</h2>
-      <div className="container about__container">
-        <div className="about__me">
-          <div className="about__me-image">
-            <img src={dipesh} alt="Dipesh Joshi" />
-          </div>
-        </div>
-        <div className="about__content">
-            <div className="about__cards">
-              <article className="about__card">
-                <FaAward className="about__icon" />
-                <h5>Experience</h5>
-                <small>2+ years of working experience</small>
-              </article>
-              <article className="about__card">
-                <VscFolderLibrary className="about__icon"/>
-                <h5>Back-end Projects</h5>
-                <small>5+ completed</small>
-              </article>
-              <article className="about__card">
-                <VscFolderLibrary className="about__icon"/>
-                <h5>Front-end Projects</h5>
-                <small>2+ completed</small>
-              </article>
-            </div>
-            <p>
-            "Backend Developer with 2+ years of experience in Node.js, Express, JavaScript, AWS, and multi-database systems. Built scalable backend architectures, AI-driven workflows, and production-grade automations used by global enterprise clients. Delivered POCs for Clevertap, media.net, and Swiggy, improving development speed and reducing configuration overhead. Known for adaptability, rapid learning, and strong communication backed by consistent high performance and multiple awards."
-            </p>
-           <a href='https://www.linkedin.com/in/dipesh-joshi-341750130'  target='_blank' rel="noreferrer"   className="btn btn-primary">Let's Talk</a>
-          </div>
-        </div>
-    </section>
+    <span className="scaler">
+      <Logo id="scaler.svg" alt="Scaler" />
+      <svg aria-hidden="true" viewBox="0 0 128 12">
+        <path ref={ref} d="M2 9Q45 0 126 4Q92 4 63 10" stroke="currentColor" fill="none" strokeWidth="2" strokeLinecap="round" />
+      </svg>
+    </span>
   );
 }
 
-export default about;
+export default function About() {
+  return (
+    <section className="section wrap" id="about">
+      <SectionTitle title="About" />
+      <div className="bio">
+        <img className="portrait" src={portrait} loading="lazy" alt="Dipesh Joshi" width="400" height="457" />
+        <div>
+          <h3>Hi, I’m Dipesh.</h3>
+          <p>I build interfaces, APIs and the databases behind them. My favorite part is making something complex feel as simple as pressing a key and hearing a note.</p>
+          <p>Outside work I play chess, cricket and football. I’ve also solved over 230 problems on <a href={profiles[2][1]}>LeetCode<ArrowUpRight size={15} aria-hidden="true" /></a>.</p>
+        </div>
+        <aside>
+          <h3 className="micro">Currently</h3>
+          <Scaler />
+          <p>I joined Scaler in July 2025 to deepen my software engineering skills alongside work.</p>
+        </aside>
+      </div>
+    </section>
+  );
+}

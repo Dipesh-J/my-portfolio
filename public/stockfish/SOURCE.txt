@@ -1,0 +1,9 @@
+Stockfish.js 19 Lite, single-threaded, by Nathan Rugg and the Stockfish contributors.
+Distributed without modifications from stockfish@19.0.2 (bin/stockfish-19-lite-single.js and .wasm).
+Stockfish runs as a separate UCI engine for on-demand hints.
+
+License: GNU General Public License v3.0, included in COPYING.txt
+Corresponding source and build instructions: https://github.com/nmrugg/stockfish.js/tree/v19.0.2
+Source archive: https://github.com/nmrugg/stockfish.js/archive/refs/tags/v19.0.2.tar.gz
+Evaluation network: https://tests.stockfishchess.org/nns?network_name=nn-61e7af4bb97d
+Upstream release: https://github.com/nmrugg/stockfish.js/releases/tag/v19.0.2
