@@ -14,8 +14,8 @@
 }
 
 .ch-board .ch-cell {
-  --tile: #eeeff2;
-  --amber: #ffcfc2;
+  --tile: #f1f2f5;
+  --amber: #ffe39a;
   background: var(--tile);
   color: #6b6f7b;
   display: grid;
@@ -30,13 +30,13 @@
 }
 
 .ch-board .ch-dark {
-  --tile: #a7acb9;
-  --amber: #ff9f87;
-  color: #22242b;
+  --tile: #9aa6e8;
+  --amber: #ffc21a;
+  color: #17140c;
 }
 
-.ch-board .ch-cell[data-last] { background: var(--amber); color: #6b2413; }
-.ch-board .ch-cell[aria-pressed="true"] { background: #ff7a5b; color: #4a1509; }
+.ch-board .ch-cell[data-last] { background: var(--amber); color: #4a3300; }
+.ch-board .ch-cell[aria-pressed="true"] { background: #ffb000; color: #3a2800; }
 .ch-board .ch-cell[data-check] { background: radial-gradient(#d12915, #f27049 50%, var(--tile) 85%); }
 .ch-board .ch-cell[data-movable] { touch-action: none; cursor: grab; }
 .ch-board .ch-cell[data-origin] .ch-piece { opacity: .25; }
@@ -143,5 +143,5 @@
 .ch-promotion strong, .ch-promotion .ch-cancel { grid-column: 1 / -1; }
 .ch-promotion button { display: grid; place-items: center; border-radius: 4px; }
 .ch-promotion button:not(.ch-cancel) { aspect-ratio: 1; background: var(--wash); }
-.ch-promotion button:not(.ch-cancel):hover { background: #ffcfc2; }
+.ch-promotion button:not(.ch-cancel):hover { background: #ffe39a; }
 .ch-promotion .ch-cancel { font-size: 14px; padding: 8px; }

@@ -6,32 +6,17 @@ export const profiles = [
   ["X", "https://x.com/Dipesh_Girdan"],
 ];
 
-export const experience = [
-  {
-    company: "away.center", logo: "away.svg",
-    title: "Full Stack Developer", dates: "Mar 2026 to now",
-    points: [
-      "Architected awayHeroOS, the internal platform where teams handle HR, goals, WhatsApp conversations and proposals. It has more than 12 apps behind one set of access rules.",
-      "Built a Google Ads service that syncs campaign data, drafts budget plans, and has approvals and a change log built in.",
-      "Automated the path from a website enquiry to a CRM record and a WhatsApp reply.",
-      "Work on the coworking booking platform, including invoicing, monthly credits and member offboarding.",
-    ],
-  },
-  {
-    company: "DronaHQ", logo: "dronahq.svg",
-    title: "Software Development Engineer", dates: "Jun 2023 to Jan 2026",
-    points: [
-      "Owned the Veda AI integration across three products. Generating webhooks and schedules from a prompt made building workflows twice as fast.",
-      "Built AI agents with CrewAI that cut the setup people had to do by 35%.",
-      "Connected Google Sheets, HubSpot and Supabase, which removed 90% of manual setup time.",
-      "Added undo and redo that could step back through many changes.",
-    ],
-  },
-  {
-    company: "FunctionUp", logo: "fst.png",
-    title: "Backend Developer Trainee", dates: "Sep 2022 to May 2023",
-    points: ["Wrote my first backend APIs with Node.js, Express and MongoDB, covering sign-in, pricing rules and file storage."],
-  },
+// Each of these has a matching job in the machine at the top of the page.
+export const automations = [
+  { job: "budget", name: "Google Ads service", action: "Run an ad budget", text: "Written in TypeScript on the Google Ads API. It syncs campaign data to PostgreSQL, feeds a dashboard and drafts budget plans, with approvals and a change log built in." },
+  { job: "enquiry", name: "Enquiry follow-up", action: "Send an enquiry", text: "An n8n flow takes each website enquiry into the CRM and sends a WhatsApp follow-up. If a run fails, the team gets an email." },
+  { job: "invoices", name: "Coworking bookings", action: "Run the month", text: "Features for the booking platform, built with Next.js, PostgreSQL and Razorpay. Invoicing, monthly credits and member offboarding run on a schedule." },
+];
+
+export const dronaNumbers = [
+  { total: 10, gone: 9, value: "90%", text: "less manual setup, after I connected Google Sheets, HubSpot and Supabase" },
+  { total: 20, gone: 7, value: "35%", text: "less for people to configure, with AI agents I built in CrewAI" },
+  { total: 2, gone: 0, value: "2x", text: "faster workflow building, once webhooks and schedules came from a prompt" },
 ];
 
 export const projects = [
@@ -62,9 +47,10 @@ export const projects = [
 ];
 
 export const skills = [
+  ["Google", "Google Ads API, Google Sheets, Google OAuth, Cloud Run, Artifact Registry"],
   ["Languages", "JavaScript, TypeScript, Python, SQL, C#"],
   ["Web", "React, Next.js, Node.js, Express, FastAPI"],
-  ["AI and automation", "Gemini API, CrewAI, LangGraph, MCP, n8n"],
+  ["AI and automation", "Gemini API, CrewAI, LangGraph, MCP, tool calling, n8n"],
   ["Data", "PostgreSQL, MongoDB, MySQL, Redis"],
-  ["Cloud", "Google Cloud Run, AWS EC2 and S3, Docker, GitHub Actions"],
+  ["Cloud", "AWS EC2 and S3, Docker, GitHub Actions"],
 ];

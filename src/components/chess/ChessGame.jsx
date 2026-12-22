@@ -92,7 +92,7 @@ export default function ChessGame({ active }) {
       </div>
 
       <div className="chess-intro">
-        <h3>Play against me<span aria-hidden="true">.</span></h3>
+        <h2>Play against me</h2>
         <p>I play chess in my free time. This AI opponent runs entirely in your browser.</p>
       </div>
 

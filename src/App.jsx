@@ -1,87 +1,76 @@
-import { lazy, Suspense } from "react";
-import portrait from "./assets/self2.jpeg";
-import { email, experience, projects, skills } from "./content";
-import { Logo, Resume } from "./components/UI";
-import Stage from "./components/demos/Stage";
-import Contact from "./components/contact/Contact";
+import { useEffect, useRef, useState } from "react";
+import portrait from "./assets/portrait.webp";
+import { skills } from "./content";
+import Hero from "./components/Hero";
+import Work from "./components/Work";
+import Projects from "./components/Projects";
+import Contact from "./components/Contact";
+import { Extra, later, Resume } from "./components/UI";
 
-const ChessGame = lazy(() => import("./components/chess/ChessGame"));
+const ChessGame = later(() => import("./components/chess/ChessGame"));
 
-export default function App() {
+function Nav() {
+  const mark = useRef(null);
+  const [away, setAway] = useState(false);
+  useEffect(() => {
+    const watch = new IntersectionObserver(([e]) => setAway(!e.isIntersecting));
+    watch.observe(mark.current);
+    return () => watch.disconnect();
+  }, []);
   return (
     <>
-      <a className="skip" href="#main">Skip to content</a>
-      <header className="nav wrap" id="top">
+      <div className="nav-mark" ref={mark} />
+      <header className="nav" data-floating={away} key={away}>
         <a className="me" href="#top">Dipesh Joshi</a>
         <nav aria-label="Main">
-          <a href="#experience">Experience</a>
+          <a href="#work">Work</a>
           <a href="#projects">Projects</a>
           <a href="#about">About</a>
           <a href="#contact">Contact</a>
         </nav>
+        {away && <Resume className="key ink" short />}
       </header>
+    </>
+  );
+}
+
+/** Mounts its children shortly before they scroll into view. */
+function Later({ children }) {
+  const box = useRef(null);
+  const [near, setNear] = useState(false);
+  useEffect(() => {
+    const watch = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setNear(true); watch.disconnect(); } }, { rootMargin: "700px" });
+    watch.observe(box.current);
+    return () => watch.disconnect();
+  }, []);
+  return <div className="later" ref={box}>{near && <Extra>{children}</Extra>}</div>;
+}
+
+export default function App() {
+  const hero = useRef(null);
+  return (
+    <>
+      <a className="skip" href="#main">Skip to content</a>
+      <Nav />
       <main id="main">
-        <div className="wrap">
-          <div className="hero">
-            <h1>I build the tools teams run their work on.</h1>
+        <Hero ref={hero} />
+        <Work onRun={job => hero.current.show(job)} />
+        <Projects />
+        <section className="about" id="about">
+          <div className="wrap">
+            <img src={portrait} loading="lazy" alt="Dipesh Joshi, smiling and looking to the side" width="1100" height="971" />
             <div>
-              <p>I’m a full stack developer in Bangalore. I turn slow, manual processes into software people can trust. Here are three of them to try.</p>
-              <div className="actions">
-                <Resume className="key primary" />
-                <a className="key" href={`mailto:${email}`}>Email me</a>
-              </div>
+              <h2>I started out in civil engineering.</h2>
+              <p>I moved to software in 2022. I like working close to the people who use what I build, and I’m comfortable explaining technical decisions to non-technical teams.</p>
+              <p>Outside my job I’m studying at Scaler, and I’ve solved more than 230 LeetCode problems.</p>
+              <dl>
+                {skills.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
+                <div><dt>Education</dt><dd>B.Tech in Civil Engineering, Guru Gobind Singh Indraprastha University, 2018 to 2022</dd></div>
+              </dl>
             </div>
           </div>
-          <Stage />
-        </div>
-
-        <section className="wrap section" id="experience">
-          <h2>Experience</h2>
-          {experience.map(job => (
-            <article className="job" key={job.company}>
-              <div className="job-head">
-                <Logo id={job.logo} alt={job.company} />
-                <h3>{job.title}</h3>
-                <p>{job.dates}</p>
-              </div>
-              <ul>{job.points.map(p => <li key={p}>{p}</li>)}</ul>
-            </article>
-          ))}
         </section>
-
-        <section className="wrap section" id="projects">
-          <h2>Side projects</h2>
-          <ul className="projects">
-            {projects.map(p => (
-              <li key={p.name}>
-                <h3>{p.name}</h3>
-                <div className="project">
-                <div><p>{p.description}</p><small>{p.stack}</small></div>
-                <div className="links">
-                  <a href={p.demo} target="_blank" rel="noreferrer" aria-label={`Open ${p.name}`}>Open</a>
-                  {p.source && <a href={p.source} target="_blank" rel="noreferrer" aria-label={`${p.name} source code`}>Code</a>}
-                </div>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section className="wrap section about" id="about">
-          <img src={portrait} loading="lazy" alt="Dipesh Joshi" width="400" height="457" />
-          <div>
-            <h2>About me</h2>
-            <p>I trained as a civil engineer, then moved to software in 2022. I like working close to the people who use what I build.</p>
-            <p>Outside my job I’m studying at Scaler, and I’ve solved more than 230 LeetCode problems.</p>
-            <dl>{skills.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
-              <div><dt>Education</dt><dd>B.Tech in Civil Engineering, Guru Gobind Singh Indraprastha University, 2022</dd></div>
-            </dl>
-          </div>
-        </section>
-
-        <section className="wrap section" id="chess" aria-label="Chess">
-          <Suspense fallback={<p className="empty">Setting up the board</p>}><ChessGame active /></Suspense>
-        </section>
+        <section className="wrap" id="chess" aria-label="Chess"><Later><ChessGame active /></Later></section>
       </main>
       <Contact />
     </>

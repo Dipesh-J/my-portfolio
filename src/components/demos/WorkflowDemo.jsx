@@ -1,6 +1,7 @@
 import { useReducer, useRef, useState } from "react";
 import { CalendarClock, Database, Filter, Mail, MessageSquare, Redo2, Sheet, Undo2, Users, Webhook, X } from "lucide-react";
 import { historyReducer, newHistory } from "./logic";
+import "./workflow.css";
 
 const icons = { hook: Webhook, time: CalendarClock, sheet: Sheet, mail: Mail, chat: MessageSquare, crm: Users, data: Database, rule: Filter };
 const recipes = [
@@ -56,7 +57,8 @@ export default function WorkflowDemo() {
             <button className="icon" disabled={!history.future.length} onClick={() => step("redo")} aria-label="Redo"><Redo2 size={17} aria-hidden="true" /></button>
           </div>
         </div>
-        <ol key={recipe}>
+        <ol key={recipe} style={{ "--n": steps.length }}>
+          <li className="roller" aria-hidden="true" key="roller" />
           {steps.map((s, i) => {
             const Icon = icons[s[0]];
             return (

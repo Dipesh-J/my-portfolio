@@ -1,4 +1,4 @@
-// Pure rules behind the three demos, kept apart from the UI so they can be tested.
+// Pure rules behind the demos, kept apart from the UI so they can be tested.
 
 /** Returns an Indian mobile number as +91XXXXXXXXXX, or null when it can't be one. */
 export function normalizePhone(input) {
@@ -20,18 +20,4 @@ export function historyReducer(state, action) {
     default:
       return state;
   }
-}
-
-/** A budget only changes after someone approves a request, and every step is logged. */
-export function budgetReducer(state, { type, id }) {
-  const item = state.campaigns.find(c => c.id === id);
-  const next = { request: ["draft", "pending"], approve: ["pending", "applied"], reject: ["pending", "draft"] }[type];
-  if (!item || !next || item.status !== next[0]) return state;
-  const text = { request: "requested", approve: "approved and applied", reject: "rejected" }[type];
-  return {
-    campaigns: state.campaigns.map(c => c.id !== id ? c : {
-      ...c, status: next[1], budget: type === "approve" ? c.proposed : c.budget,
-    }),
-    log: [{ key: state.log.length, name: item.name, text, from: item.budget, to: item.proposed }, ...state.log],
-  };
 }
