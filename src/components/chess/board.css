@@ -14,10 +14,10 @@
 }
 
 .ch-board .ch-cell {
-  --tile: #f1ead1;
-  --amber: #f6ce78;
+  --tile: #eeeff2;
+  --amber: #ffcfc2;
   background: var(--tile);
-  color: #5f6b4b;
+  color: #6b6f7b;
   display: grid;
   place-items: center;
   position: relative;
@@ -30,13 +30,13 @@
 }
 
 .ch-board .ch-dark {
-  --tile: #88966e;
-  --amber: #e5ac4c;
-  color: #faf2da;
+  --tile: #a7acb9;
+  --amber: #ff9f87;
+  color: #22242b;
 }
 
-.ch-board .ch-cell[data-last] { background: var(--amber); color: #69451c; }
-.ch-board .ch-cell[aria-pressed="true"] { background: #ffad50; color: #5b3c16; }
+.ch-board .ch-cell[data-last] { background: var(--amber); color: #6b2413; }
+.ch-board .ch-cell[aria-pressed="true"] { background: #ff7a5b; color: #4a1509; }
 .ch-board .ch-cell[data-check] { background: radial-gradient(#d12915, #f27049 50%, var(--tile) 85%); }
 .ch-board .ch-cell[data-movable] { touch-action: none; cursor: grab; }
 .ch-board .ch-cell[data-origin] .ch-piece { opacity: .25; }
@@ -45,8 +45,8 @@
   position: absolute;
   content: "";
   inset: 0;
-  box-shadow: inset 0 0 0 .75cqw #11624f;
-  background: #bdff873b;
+  box-shadow: inset 0 0 0 .75cqw var(--ink);
+  background: #fff5;
 }
 .ch-hint {
   position: absolute;
@@ -54,8 +54,8 @@
   width: 100%;
   z-index: 2;
   pointer-events: none;
-  fill: #d5ff94;
-  stroke: #0b493d;
+  fill: var(--ink);
+  stroke: #fff;
   stroke-width: .045;
   stroke-linejoin: round;
   filter: drop-shadow(0 1px 1px #21302740);
@@ -65,26 +65,26 @@
   content: "";
   position: absolute;
   inset: 34%;
-  background: #1c302e59;
+  background: #15161a4d;
   border-radius: 50%;
 }
 
 .ch-board .ch-cell[data-legal="capture"]::after {
   inset: 3%;
   background: transparent;
-  border: 1cqw solid #3726105c;
+  border: 1cqw solid #15161a4d;
 }
 
 @media (hover: hover) {
   .ch-board .ch-cell:is([data-movable], [data-legal]):hover { box-shadow: inset 0 0 0 .55cqw #382e2273; }
 }
 .ch-board .ch-cell[data-target] { box-shadow: inset 0 0 0 .7cqw #382e22a6; }
-.ch-board button:focus-visible { outline: 3px solid #8c300c; outline-offset: -3px; }
+.ch-board button:focus-visible { outline: 3px solid var(--ink); outline-offset: -3px; }
 
 .ch-rank, .ch-file {
   position: absolute;
   pointer-events: none;
-  font: 600 clamp(7px, 2.1cqw, 12px)/1 var(--mono, monospace);
+  font: 600 clamp(7px, 2.1cqw, 12px)/1 var(--font);
 }
 
 .ch-rank { top: 5%; left: 5%; }
@@ -94,7 +94,7 @@
   display: block;
   width: 94%;
   height: 94%;
-  fill: #fffdf1;
+  fill: #fff;
   stroke: #21231f;
   pointer-events: none;
   filter: drop-shadow(0 .3cqw .12cqw #13170f30);
@@ -133,8 +133,8 @@
   gap: 2cqw;
   width: min(86%, 320px);
   padding: 3cqw;
-  background: #f3f1e8;
-  color: #242522;
+  background: #fff;
+  color: var(--ink);
   border-radius: 8px;
   text-align: center;
   box-shadow: 0 4px 22px #1a251c59;
@@ -142,6 +142,6 @@
 
 .ch-promotion strong, .ch-promotion .ch-cancel { grid-column: 1 / -1; }
 .ch-promotion button { display: grid; place-items: center; border-radius: 4px; }
-.ch-promotion button:not(.ch-cancel) { aspect-ratio: 1; background: #dcdacb; }
-.ch-promotion button:not(.ch-cancel):hover { background: #f6ce78; }
+.ch-promotion button:not(.ch-cancel) { aspect-ratio: 1; background: var(--wash); }
+.ch-promotion button:not(.ch-cancel):hover { background: #ffcfc2; }
 .ch-promotion .ch-cancel { font-size: 14px; padding: 8px; }

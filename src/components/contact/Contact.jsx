@@ -1,11 +1,9 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, Check, Copy, Mail, Send, X } from "lucide-react";
+import { Check, Copy, Mail, X } from "lucide-react";
 import emailjs from "emailjs-com";
 import { email, profiles } from "../../content";
-import { Logo, Resume, SectionTitle } from "../UI";
+import { Resume } from "../UI";
 import "./contact.css";
-
-const logos = { GitHub: "github-icon.svg", LinkedIn: "linkedin-icon.svg", LeetCode: "leetcode.svg", X: "x.svg" };
 
 function ContactForm() {
   const trigger = useRef(null);
@@ -37,7 +35,7 @@ function ContactForm() {
   return (
     <>
       <button ref={trigger} className="key primary" onClick={open} aria-haspopup="dialog" aria-controls="contact-dialog">
-        <Mail aria-hidden="true" />Send email
+        <Mail aria-hidden="true" />Write a message
       </button>
       <dialog
         ref={dialog}
@@ -51,7 +49,7 @@ function ContactForm() {
       >
         <form className="contact-form" onSubmit={send} onChange={() => setStatus("")}>
           <div className="contact-heading">
-            <h3 id="contact-title">Send email</h3>
+            <h3 id="contact-title">Write a message</h3>
             <button type="button" className="contact-close" onClick={() => dialog.current.close()} aria-label="Close form">
               <X size={20} aria-hidden="true" />
             </button>
@@ -66,7 +64,7 @@ function ContactForm() {
               {status === "error" && <a href={`mailto:${email}`}>Couldn’t send. Email me directly.</a>}
             </p>
             <button className="key primary" type="submit" disabled={sending}>
-              <Send aria-hidden="true" />{sending ? "Sending…" : "Send message"}
+              {sending ? "Sending…" : "Send message"}
             </button>
           </div>
         </form>
@@ -99,34 +97,20 @@ export default function Contact() {
 
   return (
     <footer id="contact">
-      <div className="wrap section">
-        <SectionTitle title="Get in touch" />
-        <div className="contact-panel">
-          <div>
-            <a className="contact-address" href={`mailto:${email}`}>
-              <span ref={address}>{email}</span>
-              <ArrowUpRight aria-hidden="true" />
-            </a>
-            <div className="contact-actions">
-              <button className="key" onClick={copyEmail} aria-live="polite">
-                {copy === "copied" ? <><Check aria-hidden="true" />Copied</> : <><Copy aria-hidden="true" />Copy email</>}
-              </button>
-              <ContactForm />
-            </div>
-            {copy === "selected" && <p className="copy-help" role="status">Address selected. Use Copy on your device.</p>}
-          </div>
-          <div className="contact-grille" aria-hidden="true" />
+      <div className="wrap">
+        <h2>Let’s talk</h2>
+        <p className="contact-lead">I’m happy to walk you through any of this work. Email is the quickest way to reach me.</p>
+        <a className="contact-address" href={`mailto:${email}`}><span ref={address}>{email}</span></a>
+        <div className="actions">
+          <ContactForm />
+          <button className="key" onClick={copyEmail} aria-live="polite">
+            {copy === "copied" ? <><Check aria-hidden="true" />Copied</> : <><Copy aria-hidden="true" />Copy email</>}
+          </button>
+          <Resume className="key" />
         </div>
+        {copy === "selected" && <p className="copy-help" role="status">Address selected. Use Copy on your device.</p>}
         <div className="contact-links">
-          <div>
-            {profiles.map(([name, url, handle]) => (
-              <a key={url} href={url}>
-                <Logo id={logos[name]} alt={handle ? name : ""} />{handle || name}
-                <ArrowUpRight aria-hidden="true" />
-              </a>
-            ))}
-          </div>
-          <Resume />
+          {profiles.map(([name, url]) => <a key={url} href={url}>{name}</a>)}
         </div>
       </div>
     </footer>

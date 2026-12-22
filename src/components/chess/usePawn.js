@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { openingMove } from "../projects/openings";
+import { openingMove } from "./openings";
 
 function positionKey(fen) {
   return fen.split(" ").slice(0, 4).join(" ");
