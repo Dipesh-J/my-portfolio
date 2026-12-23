@@ -7,16 +7,17 @@ export const profiles = [
 ];
 
 // Each of these has a matching job in the machine at the top of the page.
+// "flow" is the path the work takes: a logo file, or the name of an icon in Work.jsx.
 export const automations = [
-  { job: "budget", name: "Google Ads service", action: "Run an ad budget", text: "Written in TypeScript on the Google Ads API. It syncs campaign data to PostgreSQL, feeds a dashboard and drafts budget plans, with approvals and a change log built in." },
-  { job: "enquiry", name: "Enquiry follow-up", action: "Send an enquiry", text: "An n8n flow takes each website enquiry into the CRM and sends a WhatsApp follow-up. If a run fails, the team gets an email." },
-  { job: "invoices", name: "Coworking bookings", action: "Run the month", text: "Features for the booking platform, built with Next.js, PostgreSQL and Razorpay. Invoicing, monthly credits and member offboarding run on a schedule." },
+  { job: "budget", name: "Google Ads", action: "Change a budget", flow: [["google-ads.svg", "Google Ads"], ["postgresql.svg", "PostgreSQL"], ["approve", "Approval"]], text: "Syncs campaigns, drafts the budget plan, waits for approval." },
+  { job: "enquiry", name: "Enquiries", action: "Send an enquiry", flow: [["form", "Website"], ["n8n.svg", "n8n"], ["crm", "CRM"], ["whatsapp.svg", "WhatsApp"]], text: "From the website to a WhatsApp reply. Failed runs raise an alert." },
+  { job: "invoices", name: "Coworking bookings", action: "Raise an invoice", flow: [["schedule", "Schedule"], ["invoice", "Invoice"], ["razorpay.svg", "Razorpay"]], text: "Invoices, monthly credits and offboarding, all on a schedule." },
 ];
 
 export const dronaNumbers = [
-  { total: 10, gone: 9, value: "90%", text: "less manual setup, after I connected Google Sheets, HubSpot and Supabase" },
-  { total: 20, gone: 7, value: "35%", text: "less for people to configure, with AI agents I built in CrewAI" },
-  { total: 2, gone: 0, value: "2x", text: "faster workflow building, once webhooks and schedules came from a prompt" },
+  { total: 2, gone: 0, value: "2x", text: "faster development with AI-generated workflows, webhooks and schedules" },
+  { total: 10, gone: 9, value: "90%", text: "less manual setup with Supabase, HubSpot and Google Sheets" },
+  { total: 70, gone: 0, value: "70+", text: "internal tools and proofs of concept for CleverTap" },
 ];
 
 export const projects = [

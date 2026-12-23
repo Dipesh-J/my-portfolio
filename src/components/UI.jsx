@@ -17,5 +17,5 @@ export const later = load => lazy(() => load().catch(() => new Promise(done => s
 export class Extra extends Component {
   state = { broken: false };
   static getDerivedStateFromError() { return { broken: true }; }
-  render() { return this.state.broken ? this.props.instead || null : <Suspense fallback={null}>{this.props.children}</Suspense>; }
+  render() { return this.state.broken ? this.props.instead || null : <Suspense fallback={this.props.instead || null}>{this.props.children}</Suspense>; }
 }

@@ -232,7 +232,8 @@ export function createView(canvas, track, { width, height }) {
   const arm = add(new CapsuleGeometry(3.6 * u, r * 4, 6, 14), ink, { parent: gate });
   arm.position.y = -r * 2;
   add(new SphereGeometry(8.5 * u, 28, 20), paint, { parent: gate });
-  pin(gate.position.clone());
+  const post = add(rod, steel);
+  post.applyMatrix4(between(gate.position.clone(), new Vector3(gate.position.x, gate.position.y, 0), wire * 0.95));
 
   // Chime bars.
   const chimes = bars.map((b, i) => {
@@ -256,7 +257,7 @@ export function createView(canvas, track, { width, height }) {
 
   many(rod, steel, ties); many(rod, steel, pins); many(new CylinderGeometry(1, 1, 1, 24), steel, plates);
 
-  // Marbles: polished steel when idle, glossy paint when they carry a job.
+  // Marbles: glossy paint while they carry a job, plain steel once it is rejected.
   const ball = new SphereGeometry(r, 36, 26);
   const steelBalls = new InstancedMesh(ball, steelBall(), 40);
   const jobBalls = new InstancedMesh(ball, glossBall(), MAX);
@@ -265,6 +266,7 @@ export function createView(canvas, track, { width, height }) {
 
   function draw(sim) {
     disc.rotation.z = -sim.wheelAngle;
+    gate.visible = post.visible = !!sim.gated;
     gate.rotation.z = sim.gate * 1.25;
     scanner.emissive.set(sim.scanOk ? "#1433ff" : "#ff2200").multiplyScalar(sim.scan * 2.2);
     chimes.forEach((bar, i) => { bar.position.y = bar.userData.y - Math.sin(sim.hits[i] * Math.PI) * 6 * u; bar.material.emissive.set("#1433ff").multiplyScalar(sim.hits[i] * 0.9); });

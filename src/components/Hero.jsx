@@ -1,6 +1,6 @@
 import { forwardRef, useCallback, useEffect, useImperativeHandle, useRef, useState } from "react";
-import { Volume2, VolumeX } from "lucide-react";
-import { CURRENT_BUDGET, DAILY_LIMIT, jobs, rupees, spaces } from "../machine/jobs";
+import { Check, Volume2, VolumeX, X } from "lucide-react";
+import { CURRENT_BUDGET, DAILY_LIMIT, jobs, members, MONTH, rupees, spaces } from "../machine/jobs";
 import { setSound } from "../machine/sound";
 import { Extra, later, Resume } from "./UI";
 import "./hero.css";
@@ -10,65 +10,59 @@ const BELOW = 90; // Room under the plan for the trays and their shadows.
 const order = ["invoices", "enquiry", "budget"];
 const PLAN = [700, 760];
 // Where each label sits on the 700 x 760 plan of the machine.
-const spots = [[556, 8, "right"], [262, 404], [606, 462, "right"], [214, 566]];
-const none = { job: null, total: 0, sent: 0, person: 0, value: 0, step: -1, held: false, rejected: false, stuck: [], first: null };
+const spots = [[556, 8, "right"], [262, 404], [606, 462, "right"], [214, 578]];
+const none = { job: null, total: 0, sent: 0, person: 0, step: -1, held: false, rejected: false, stuck: [], first: null };
+const finished = r => r.total > 0 && r.sent + r.person + (r.rejected ? 1 : 0) === r.total;
 
 const still = typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
-const missing = names => names.length === 1 ? `${names[0]} has`
-  : names.length === 2 ? `${names.join(" and ")} have` : `${names[0]}, ${names[1]} and ${names.length - 2} more have`;
-
-function Outcome({ job, run, decide }) {
-  const mine = run.job === job;
-  const over = mine && run.total > 0 && run.sent + run.person + run.rejected === run.total;
-
-  if (job === "invoices") {
-    return (
-      <div className="outcome">
-        <dl className="tally">
-          <div><dt>Sent</dt><dd>{mine ? run.sent : 0}</dd></div>
-          <div data-tone="person"><dt>Need a person</dt><dd>{mine ? run.person : 0}</dd></div>
-        </dl>
-        <p>{!mine ? "A few are missing a billing email. Watch where they go."
-          : run.stuck.length ? `${missing(run.stuck)} no billing email.`
-          : run.value ? `${rupees(run.value)} invoiced so far.` : "On their way through the machine."}</p>
-      </div>
-    );
-  }
-  if (job === "enquiry") {
-    const e = mine && run.first;
-    if (over && run.sent) return <div className="outcome"><p className="chat">Hi {e.name}, thanks for asking about {e.space}. When would you like to visit?</p><p>WhatsApp to {e.phone}</p></div>;
-    if (over) return <div className="outcome"><p className="alert"><strong>This one needs a person.</strong> {e.name} left no valid mobile number, so the team gets an email and the enquiry isn’t lost.</p></div>;
-    return <div className="outcome"><p>{mine ? "On its way through the machine." : "Break the phone number to see it fail safely. Nothing you type leaves this page."}</p></div>;
-  }
-  const b = mine && run.first;
-  return (
-    <div className="outcome">
-      {mine && run.held ? <Approval decide={decide} budget={b.budget} />
-        : over ? <p className={run.person ? "alert" : "alert calm"}>
-          {run.person ? <><strong>Over the limit.</strong> Anything above {rupees(DAILY_LIMIT)} a day goes to a person.</>
-            : run.rejected ? <><strong>Rejected.</strong> The budget stays at {rupees(CURRENT_BUDGET)}, and the log says so.</>
-            : <><strong>Applied and logged.</strong> {rupees(CURRENT_BUDGET)} to {rupees(b.budget)} a day.</>}
-        </p>
-        : <p>{mine ? "On its way to the approval gate." : `It’s ${rupees(CURRENT_BUDGET)} a day now. Nothing changes until you approve it at the gate.`}</p>}
-    </div>
-  );
+/** The paperwork for one job. Each line fills in as the marble passes that step. */
+function paper(job, item, step, run) {
+  const bad = step >= 0 && !item.ok;
+  if (job === "invoices") return { title: item.member, stamp: "Sent", rows: [
+    ["Billing email", step >= 0 && (bad ? "Missing" : "Found"), bad],
+    // The button to add the email takes this line when it is missing.
+    ...(bad && run.person ? [] : [["Amount", !bad && step >= 1 && rupees(item.amount)]]),
+  ] };
+  if (job === "enquiry") return { title: item.name || "Name", stamp: "Sent", rows: [
+    ["Mobile", step >= 0 && (bad ? "Not valid" : item.phone), bad],
+    bad ? ["Team", "Emailed"] : ["CRM", step >= 1 && "Saved"],
+  ] };
+  return { title: `${rupees(CURRENT_BUDGET)} → ${rupees(item.budget)}`, stamp: "Applied", rows: [
+    [`Under ${rupees(DAILY_LIMIT)}`, step >= 0 && (bad ? "No" : "Yes"), bad],
+    ["Approval", !bad && (run.rejected ? "Rejected" : step >= 2 ? "Approved" : run.held && "Waiting"), run.rejected],
+  ] };
 }
 
-function Approval({ decide, budget }) {
+function Outcome({ job, run, input, mend }) {
+  const mine = run.job === job;
+  if (mine && run.total > 1) return (
+    <div className="outcome">
+      <p className="count"><b>{run.sent}</b> of {run.total} sent</p>
+      <div className="bar" aria-hidden="true"><i style={{ width: `${run.sent / run.total * 100}%` }} /><i style={{ width: `${run.person / run.total * 100}%` }} /></div>
+      {run.stuck.length > 0 ? <div className="stuck"><span>{run.stuck.length} missing an email</span>
+        {finished(run) && <button type="button" className="key ink pop" onClick={mend}>Add {run.stuck.length === 1 ? "it" : "them"}</button>}</div>
+        : finished(run) && <p className="all pop"><Check size={18} aria-hidden="true" />All sent</p>}
+    </div>
+  );
+  const item = mine ? run.first : jobs[job].build(input)[0];
+  const { title, rows, stamp } = paper(job, item, mine ? run.step : -1, run);
   return (
-    <div className="approval" role="group" aria-label="Approve the budget change">
-      <p>Change it to {rupees(budget)} a day?</p>
-      <button className="key blue" onClick={() => decide(true)}>Approve</button>
-      <button className="key" onClick={() => decide(false)}>Reject</button>
+    <div className="outcome">
+      <div className="paper" data-sent={mine && run.sent === 1}>
+        <strong>{title}</strong>
+        <dl>{rows.map(([k, v, bad]) => <div key={k}><dt>{k}</dt><dd data-bad={!!bad} key={String(v)}>{v || <i className="blank"><span className="sr">Not yet</span></i>}</dd></div>)}</dl>
+        {mine && run.sent === 1 && <span className="stamp">{stamp}</span>}
+        {job === "invoices" && mine && run.person === 1 && <button type="button" className="key ink pop" onClick={mend}>Add the email</button>}
+      </div>
     </div>
   );
 }
 
 function Fields({ job, input, set }) {
   if (job === "invoices") return (
-    <label className="slide"><span>Members to invoice <b>{input.count}</b></span>
-      <input type="range" min="12" max="60" step="1" value={input.count} onChange={e => set({ count: +e.target.value })} style={{ "--fill": `${(input.count - 12) / 48 * 100}%` }} /></label>
+    <div className="fields"><label className="wide">Member<select value={input.member} onChange={e => set({ member: e.target.value })}>
+      {members.map(m => <option key={m}>{m}</option>)}</select></label></div>
   );
   if (job === "budget") return (
     <label className="slide"><span>New daily budget <b>{rupees(input.budget)}</b></span>
@@ -85,13 +79,14 @@ function Fields({ job, input, set }) {
 }
 
 export default forwardRef(function Hero(_, ref) {
-  const hero = useRef(null), space = useRef(null), panel = useRef(null), machine = useRef(null), tabs = useRef([]), touched = useRef(false), queued = useRef(null);
+  const hero = useRef(null), space = useRef(null), panel = useRef(null), machine = useRef(null), tabs = useRef([]), touched = useRef(false), queued = useRef(null), first = useRef(0);
   const [job, setJob] = useState("invoices");
   const [inputs, setInputs] = useState(() => Object.fromEntries(order.map(k => [k, jobs[k].start])));
   const [run, setRun] = useState(none);
   const [frame, setFrame] = useState(null);
   const [ready, setReady] = useState(false);
   const [sound, toggleSound] = useState(false);
+  const [learned, setLearned] = useState(false); // One invoice has gone through, so offer the whole month.
 
   // The machine is built to fit the empty space the layout leaves for it.
   useEffect(() => {
@@ -121,8 +116,8 @@ export default forwardRef(function Hero(_, ref) {
     if (type === "ready") {
       setReady(true);
       if (queued.current) { const [name, list] = queued.current; queued.current = null; start(name, list); }
-      // One short run on arrival shows what the machine does.
-      else if (!touched.current) start("invoices", jobs.invoices.build({ count: 14 }));
+      // If nobody has pressed anything yet, send one through.
+      else if (!still) first.current = setTimeout(() => { if (!touched.current) start("invoices", jobs.invoices.build(jobs.invoices.start)); }, 1400);
       return;
     }
     if (!item) return;
@@ -130,11 +125,11 @@ export default forwardRef(function Hero(_, ref) {
       switch (type) {
         case "checked": return { ...r, step: Math.max(r.step, 0) };
         case "saved": return { ...r, step: Math.max(r.step, 1) };
-        case "held": return { ...r, step: 2, held: true };
-        case "approved": return { ...r, held: false };
+        case "held": return { ...r, held: true };
+        case "approved": return { ...r, step: 2, held: false };
         case "rejected": return { ...r, held: false, rejected: true };
-        case "sent": return { ...r, step: 3, sent: r.sent + 1, value: r.value + (item.amount || 0) };
-        case "person": return { ...r, person: r.person + 1, stuck: item.member ? [...r.stuck, item.member] : r.stuck };
+        case "sent": return { ...r, step: 3, sent: r.sent + 1 };
+        case "person": return { ...r, person: r.person + 1, stuck: item.member ? [...r.stuck, item] : r.stuck };
         default: return r;
       }
     });
@@ -145,10 +140,17 @@ export default forwardRef(function Hero(_, ref) {
     tabs.current[order.indexOf("budget")]?.focus({ preventScroll: true });
   }, []);
 
-  // On a phone the approval buttons sit below the machine, so bring them up when they're needed.
-  useEffect(() => {
-    if (run.held && window.innerWidth < 900) panel.current.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "end" });
-  }, [run.held]);
+  /** The missing emails are added, so those invoices go round again. */
+  function mend() {
+    const list = run.stuck.map(i => ({ ...i, ok: true }));
+    setRun(r => ({ ...r, person: 0, stuck: [], ...(r.total === 1 && { step: -1, first: list[0] }) }));
+    machine.current?.mend(list);
+    tabs.current[0].focus({ preventScroll: true });
+  }
+
+  useEffect(() => () => clearTimeout(first.current), []);
+  useEffect(() => { machine.current?.gate(job === "budget"); }, [job, ready, frame]);
+  useEffect(() => { if (run.job === "invoices" && finished(run)) setLearned(true); }, [run]);
 
   function choose(name) { touched.current = true; setJob(name); }
   useImperativeHandle(ref, () => ({
@@ -171,13 +173,15 @@ export default forwardRef(function Hero(_, ref) {
   function submit(e) {
     e.preventDefault();
     touched.current = true;
-    start(job, jobs[job].build(inputs[job]));
+    start(job, jobs[job].build(e.nativeEvent.submitter?.name === "month" ? { count: MONTH } : inputs[job]));
     if (window.innerWidth < 900) space.current.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "start" });
   }
 
   const recipe = jobs[job];
   const mine = run.job === job;
-  const over = mine && run.total > 0 && run.sent + run.person + (run.rejected ? 1 : 0) === run.total;
+  const over = mine && finished(run);
+  const steps = recipe.stations.map((name, i) => ({ name, i })).filter(s => s.name);
+  const now = mine && run.total === 1 && !over && !(run.step === 0 && !run.first.ok) ? steps.find(s => s.i > run.step)?.i : -1;
   const live = !over || !mine ? "" : `${run.sent} finished, ${run.person} need a person.`;
 
   return (
@@ -185,7 +189,7 @@ export default forwardRef(function Hero(_, ref) {
       <div className="hero-grid wrap">
         <div className="pitch">
           <h1>I turn slow manual work into software that runs itself.</h1>
-          <p className="lead">I’m Dipesh Joshi, a full stack developer in Bangalore. I build internal tools, automation and AI workflows. This page runs on one, so give it a job.</p>
+          <p className="lead">I’m Dipesh Joshi, a full stack developer in Bangalore. I build internal tools, automation and AI workflows.</p>
           <div className="hero-links">
             <Resume className="key ink" />
             <a className="key line" href="#contact">Contact me</a>
@@ -202,12 +206,15 @@ export default forwardRef(function Hero(_, ref) {
           <div className="job-panel" role="tabpanel" id="job-panel" aria-labelledby={`job-${job}`}>
             <div className="ask">
               <Fields job={job} input={inputs[job]} set={v => { touched.current = true; setInputs(all => ({ ...all, [job]: { ...all[job], ...v } })); }} />
-              <button className="key blue run">{recipe.run}</button>
+              <div className="go">
+                <button className={`key ${job === "invoices" && learned ? "" : "blue"}`}>{job === "invoices" && learned ? "Raise one" : recipe.run}</button>
+                {job === "invoices" && learned && <button className="key blue pop" name="month">Raise all {MONTH}</button>}
+              </div>
             </div>
-            <Outcome job={job} run={run} decide={decide} />
+            <Outcome job={job} run={run} input={inputs[job]} mend={mend} />
           </div>
           <div className="console-foot">
-            <span>Real rules, made-up data</span>
+            <span>Sample data</span>
             <button type="button" className="sound" aria-pressed={sound} onClick={() => { setSound(!sound); toggleSound(!sound); }}>
               {sound ? <Volume2 size={16} aria-hidden="true" /> : <VolumeX size={16} aria-hidden="true" />}Sound {sound ? "on" : "off"}
             </button>
@@ -217,13 +224,23 @@ export default forwardRef(function Hero(_, ref) {
 
         <div className="space" ref={space}>
           <ol className="stations" aria-label="What the machine does with each job">
-            {recipe.stations.map((name, i) => (
-              <li key={i} data-side={spots[i][2]} data-on={mine && (run.step >= i || (i === 2 && run.held))} data-wait={(mine && i === 2 && run.held) || undefined}
-                style={{ left: `${spots[i][0] / PLAN[0] * 100}%`, top: `${spots[i][1] / PLAN[1] * 100}%` }}>{name}</li>
-            ))}
+            {steps.map(({ name, i }, n) => {
+              const done = mine && run.step >= i, bad = done && i === 0 && run.total === 1 && !run.first.ok;
+              return (
+                <li key={i} data-side={spots[i][2]} data-now={i === now} data-done={done} data-bad={bad}
+                  style={{ left: `${spots[i][0] / PLAN[0] * 100}%`, top: `${spots[i][1] / PLAN[1] * 100}%` }}>
+                  <b>{bad ? <X size={15} aria-label="Failed" /> : done ? <Check size={15} aria-label="Done" /> : n + 1}</b>
+                  {mine && i === 2 && run.held
+                    ? <span className="ask-gate" role="group" aria-label={`Change the budget to ${rupees(run.first.budget)} a day?`}>
+                      <button type="button" className="key blue" onClick={() => decide(true)}>Approve</button>
+                      <button type="button" className="key" onClick={() => decide(false)}>Reject</button></span>
+                    : name}
+                </li>
+              );
+            })}
           </ol>
-          <p className="bin">Done</p>
-          <p className="bin person">Needs a person</p>
+          <p className="bin">Done{mine && run.sent > 0 && <b key={run.sent}>{run.sent}</b>}</p>
+          <p className="bin person">Needs a person{mine && run.person > 0 && <b key={run.person}>{run.person}</b>}</p>
         </div>
       </div>
       {frame && <Extra><div className="machine-in" data-ready={ready}>

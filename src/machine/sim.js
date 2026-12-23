@@ -11,27 +11,19 @@ const wrap = a => ((a % TAU) + TAU) % TAU;
  * Marbles on rails. Each one only knows its rail and how far along it is, so nothing can
  * leave the track and the same run always ends the same way. Loose marbles exist only in the trays.
  */
-export function createSim(track, { idle = 8, emit = () => {} } = {}) {
+export function createSim(track, { emit = () => {} } = {}) {
   const { segments, wheel, r, u } = track;
   const gap = r * 2.04;
   const marbles = [];
   const waiting = [];
   let id = 0;
-  const sim = { marbles, waiting, wheelAngle: 0, gate: 1, scan: 0, scanOk: true, hits: track.bars.map(() => 0), step, push, decide, clear };
+  const sim = { marbles, waiting, wheelAngle: 0, gate: 1, scan: 0, scanOk: true, hits: track.bars.map(() => 0), step, push, decide, clear, release };
 
   const make = (seg, s, job) => {
-    const m = { id: id++, seg, s, v: 160 * u, job, tone: job ? "job" : "idle", pos: new Vec(), blend: 0, size: 1 };
+    const m = { id: id++, seg, s, v: 160 * u, job, tone: "job", pos: new Vec(), blend: 0, size: 1 };
     marbles.push(m);
     return m;
   };
-  // Start with the idle marbles already spread around the loop.
-  const lane = ["first", "second", "third", "tube"];
-  for (let i = 0; i < idle; i++) {
-    const name = lane[i % lane.length];
-    const m = make(name, segments[name].length * (0.12 + 0.36 * Math.floor(i / lane.length)), null);
-    locate(segments[name], m.s, m.pos);
-  }
-
   function push(job) { waiting.push(job); }
   /** The visitor's answer at the gate. */
   function decide(approved) {
@@ -41,11 +33,9 @@ export function createSim(track, { idle = 8, emit = () => {} } = {}) {
     if (approved) { m.job.approved = true; emit("approved", m.job); }
     else { fall(m, null, 40 * u, -60 * u); m.tone = "idle"; emit("rejected", m.job); }
   }
-  /** Forget every job. The idle marbles keep running. */
-  function clear() {
-    waiting.length = 0;
-    for (let i = marbles.length; i--;) if (marbles[i].job) marbles.splice(i, 1);
-  }
+  function clear() { waiting.length = marbles.length = 0; }
+  /** Empty the "needs a person" tray once someone has dealt with it. */
+  function release() { marbles.forEach(m => { if (m.tray === "person") m.leaving = true; }); }
 
   function fall(m, tray, vx = 0, vy = 0) {
     Object.assign(m, { seg: "loose", tray, vx, vy });

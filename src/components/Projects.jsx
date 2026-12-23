@@ -10,7 +10,7 @@ const Choice = ({ label, options, value, onChange }) => (
 );
 
 const questions = {
-  "Which branch sold the most?": { answer: "Koramangala, with ₹4.2 lakh. That’s more than Indiranagar and HSR together.", bars: [["Koramangala", 42], ["Indiranagar", 21], ["HSR", 17], ["Whitefield", 11]] },
+  "Which branch sold the most?": { answer: "Jaipur, with ₹4.2 lakh. That’s more than Pune and Kochi together.", bars: [["Jaipur", 42], ["Pune", 21], ["Kochi", 17], ["Surat", 11]] },
   "What sells on weekends?": { answer: "Day passes. They make up about half of weekend sales.", bars: [["Day passes", 48], ["Meeting rooms", 27], ["Event space", 18], ["Desks", 7]] },
 };
 function BizCopilot() {

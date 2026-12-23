@@ -47,13 +47,13 @@ export default function WorkflowDemo() {
         {recipes.map((r, i) => (
           <button key={r.prompt} aria-pressed={i === recipe} onClick={() => i !== recipe && set(build(i), "New workflow built")}>{r.prompt}</button>
         ))}
-        <p className="hint">These three prompts are pre-written. The editing and history are real.</p>
+        <p className="hint">Sample prompts</p>
       </div>
       <div className="canvas" ref={canvas} tabIndex={-1}>
         <div className="pane-head">
           <h3>Workflow</h3>
           <div className="history">
-            <button className="icon" disabled={!history.past.length} onClick={() => step("undo")} aria-label="Undo"><Undo2 size={17} aria-hidden="true" /></button>
+            <button className="icon" data-new={history.past.length > 0} disabled={!history.past.length} onClick={() => step("undo")} aria-label="Undo"><Undo2 size={17} aria-hidden="true" /></button>
             <button className="icon" disabled={!history.future.length} onClick={() => step("redo")} aria-label="Redo"><Redo2 size={17} aria-hidden="true" /></button>
           </div>
         </div>
@@ -70,7 +70,7 @@ export default function WorkflowDemo() {
             );
           })}
         </ol>
-        <p className="hint" role="status">{announce || "Remove a step, then undo it."}</p>
+        <p className="hint" role="status">{announce}</p>
       </div>
     </div>
   );

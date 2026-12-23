@@ -57,7 +57,6 @@ export default function Machine({ box, size, api, onEvent, still }) {
     }
 
     const sim = createSim(track, {
-      idle: still ? 5 : 8,
       emit(type, job, extra) {
         if (type === "chime") { if (job) chime(extra); return; }
         onEvent(type, job);
@@ -65,14 +64,14 @@ export default function Machine({ box, size, api, onEvent, still }) {
     });
     const home = track.eye;
     const eye = { ...home }, aim = { ...home };
-    let frame = 0, last = 0, visible = true, slow = 0, seen = 0;
+    let frame = 0, last = 0, visible = true, slow = 0, seen = 0, pace = 1;
     const paint = () => { view.look(eye.x, eye.y); view.draw(sim); };
 
     function tick(now) {
       frame = requestAnimationFrame(tick);
       const gap = Math.min(0.05, (now - (last || now)) / 1000);
       last = now;
-      for (let left = gap; left > 1e-4; left -= 1 / 120) sim.step(Math.min(left, 1 / 120));
+      for (let left = gap * pace; left > 1e-4; left -= 1 / 120) sim.step(Math.min(left, 1 / 120));
       eye.x += (aim.x - eye.x) * Math.min(1, gap * 4);
       eye.y += (aim.y - eye.y) * Math.min(1, gap * 4);
       paint();
@@ -104,10 +103,11 @@ export default function Machine({ box, size, api, onEvent, still }) {
     if (!still) window.addEventListener("pointermove", point, { passive: true });
 
     api.current = {
-      run(list) { sim.clear(); list.forEach(sim.push); if (still) settle(); },
+      run(list) { sim.clear(); pace = list.length > 1 ? 1.4 : 1.15; list.forEach(sim.push); if (still) settle(); },
       decide(yes) { sim.decide(yes); if (still) settle(); },
+      mend(list) { sim.release(); list.forEach(sim.push); if (still) settle(); },
+      gate(on) { sim.gated = on; if (still) paint(); },
     };
-    if (still) { for (let i = 0; i < 600; i++) sim.step(1 / 120); }
     paint();
     onEvent("ready");
     wake();

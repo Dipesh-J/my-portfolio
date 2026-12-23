@@ -44,3 +44,15 @@ test.each([[{ x: 700, y: 84, w: 690, h: 780 }], [{ x: 16, y: 10, w: 358, h: 520 
   expect(total("person")).toBe(bad);
   expect(time).toBeLessThan(40);
 });
+
+test("an invoice with no billing email waits for a person, then goes through once it is added", () => {
+  const [item] = jobs.invoices.build({ member: "Quiet Harbour" });
+  expect(jobs.invoices.build(jobs.invoices.start)[0].ok).toBe(true);
+  const { sim, total } = run([item]);
+  expect(total("person")).toBe(1);
+  sim.release();
+  sim.push({ ...item, ok: true });
+  for (let t = 0; t < 20 * 120; t++) sim.step(1 / 120);
+  expect(total("sent")).toBe(1);
+  expect(sim.marbles.filter(m => m.tray === "person")).toHaveLength(0);
+});

@@ -25,3 +25,7 @@
 @keyframes roll { 0% { transform: translateY(-46px); opacity: 0; } 12% { opacity: 1; } 88% { opacity: 1; } 100% { transform: translateY(calc((var(--n) - 1) * 74px)); opacity: 0; } }
 @keyframes step-in { from { opacity: 0; transform: translateX(14px); } }
 @media (max-width: 640px) { .flow { grid-template-columns: 1fr; } .prompts, .canvas { padding: 16px; } .prompts .hint { padding-top: 6px; } .canvas { min-height: 400px; } }
+/* Undo lights up as soon as there is something to undo. */
+.icon[data-new="true"] { background: var(--blue); color: #fff; animation: undo-in .45s var(--ease); }
+@media (hover: hover) { .icon[data-new="true"]:not(:disabled):hover { background: #0a22cc; color: #fff; } }
+@keyframes undo-in { from { transform: scale(.6); } 60% { transform: scale(1.12); } }
