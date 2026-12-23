@@ -92,12 +92,12 @@ export default function ChessGame({ active }) {
       </div>
 
       <div className="chess-intro">
-        <h3>Play against me<span aria-hidden="true">.</span></h3>
-        <p>I like playing chess in my free time.</p>
+        <h2>Play against me</h2>
+        <p>I play chess in my free time. This AI opponent runs entirely in your browser.</p>
       </div>
 
       <div className="chess-colors" role="group" aria-label="Choose your color">
-        <span className="micro">Play as</span>
+        <span>Play as</span>
         {Object.entries(colors).map(([value, name]) => (
           <button key={value} className="key" aria-pressed={value === side}
             disabled={!!confirm} onClick={() => value !== side && start(value)}>

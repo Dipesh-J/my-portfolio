@@ -10,3 +10,7 @@ csharp, leetcode and express — Devicon (MIT, see devicon-license.txt), https:/
 crewai, x via Simple Icons (CC0), https://github.com/simple-icons/simple-icons
 Other icons — SVG Logos (CC0), https://github.com/gilbarbara/logos
 All trademarks belong to their respective owners. No endorsement is implied.
+
+google-ads, whatsapp, postgresql: SVG Logos (CC0). razorpay: Simple Icons (CC0). n8n: Devicon (MIT).
+dronahq-white.svg: the DronaHQ mark above with white lettering.
+public/media/veda-ai.*: excerpt from DronaHQ's product video, https://www.dronahq.com/veda-ai/ (owned by DronaHQ)

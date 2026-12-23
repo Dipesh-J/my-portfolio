@@ -1,0 +1,31 @@
+.flow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); background: #fff; color: var(--ink); border-radius: 22px; box-shadow: -14px 22px 36px -8px #00083c80; font-size: 16px; line-height: 1.35; overflow: hidden; }
+.flow h3 { font-size: 15px; font-weight: 600; font-stretch: 100%; letter-spacing: 0; line-height: 1.35; }
+.flow .hint { font-size: 14px; line-height: 1.4; color: var(--muted); }
+.prompts { padding: 22px; display: flex; flex-direction: column; gap: 8px; background: var(--wash); }
+.prompts h3 { margin-bottom: 6px; }
+.prompts button { text-align: left; padding: 13px 15px; border-radius: 14px; background: #fff; transition: background .2s, color .2s, transform .16s var(--ease); text-wrap: pretty; }
+.prompts button:active { transform: scale(.98); }
+.prompts button[aria-pressed="true"] { background: var(--blue); color: #fff; }
+@media (hover: hover) { .prompts button[aria-pressed="false"]:hover { background: #e4e5ea; } }
+.prompts .hint { margin-top: auto; padding-top: 12px; }
+.canvas { padding: 22px 22px 20px 26px; display: flex; flex-direction: column; min-height: 440px; outline: none; }
+.pane-head { display: flex; justify-content: space-between; align-items: center; }
+.history { display: flex; gap: 4px; }
+.icon { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 11px; color: var(--muted); }
+.icon:disabled { opacity: .35; cursor: default; }
+@media (hover: hover) { .icon:not(:disabled):hover { background: var(--wash); color: var(--ink); } }
+.canvas ol { position: relative; margin: 14px 0 auto; }
+/* The steps hang on the same two steel rails as the machine. */
+.canvas ol::before { content: ""; position: absolute; left: 15px; top: 34px; bottom: 34px; width: 15px; border: solid #b9bcc6; border-width: 0 3px; }
+.canvas li { display: grid; grid-template-columns: 46px 1fr auto; gap: 14px; align-items: center; min-height: 74px; position: relative; animation: step-in .4s calc(var(--i, 0) * 110ms) var(--ease) backwards; }
+.canvas .node { width: 46px; height: 46px; border-radius: 15px; background: var(--ink); color: #fff; display: grid; place-items: center; position: relative; }
+.canvas strong { font-weight: 600; display: block; }
+.canvas small { font-size: 14px; color: var(--muted); }
+.canvas .roller { position: absolute; z-index: 1; display: block; min-height: 0; left: 11px; top: 25px; width: 24px; height: 24px; border-radius: 50%; background: var(--ball-blue); animation: roll 1.05s .15s cubic-bezier(.45, .05, .7, .9) both; box-shadow: -3px 5px 6px #0004; }
+@keyframes roll { 0% { transform: translateY(-46px); opacity: 0; } 12% { opacity: 1; } 88% { opacity: 1; } 100% { transform: translateY(calc((var(--n) - 1) * 74px)); opacity: 0; } }
+@keyframes step-in { from { opacity: 0; transform: translateX(14px); } }
+@media (max-width: 640px) { .flow { grid-template-columns: 1fr; } .prompts, .canvas { padding: 16px; } .prompts .hint { padding-top: 6px; } .canvas { min-height: 400px; } }
+/* Undo lights up as soon as there is something to undo. */
+.icon[data-new="true"] { background: var(--blue); color: #fff; animation: undo-in .45s var(--ease); }
+@media (hover: hover) { .icon[data-new="true"]:not(:disabled):hover { background: #0a22cc; color: #fff; } }
+@keyframes undo-in { from { transform: scale(.6); } 60% { transform: scale(1.12); } }

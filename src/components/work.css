@@ -1,0 +1,75 @@
+.ball, .marbles i { border-radius: 50%; background: var(--ball-blue); }
+.job-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; font-size: 16px; line-height: 1.4; }
+.job-head .logo { height: 52px; width: auto; max-width: 220px; object-fit: contain; object-position: left center; }
+.job-head p { text-align: right; }
+
+.away { padding-top: clamp(130px, 13vw, 190px); padding-bottom: clamp(80px, 9vw, 140px); }
+#work h2, .head h2, .about h2, .contact h2 { font-size: clamp(38px, 4.5vw, 68px); }
+
+.lead-line { margin-top: clamp(40px, 5vw, 72px); max-width: 13ch; }
+.path { display: flex; align-items: center; margin-bottom: 10px; }
+.path li { display: flex; align-items: center; }
+.path li > svg { margin: 0 5px; color: #9a9ca6; }
+.path li > span { display: grid; place-items: center; width: 50px; height: 50px; border-radius: 15px; background: var(--wash); }
+.path img { width: 26px; height: 26px; object-fit: contain; }
+.autos > li:hover .path li > span { animation: hop .5s var(--ease) calc(var(--n, 0) * 90ms); }
+.path li:nth-child(2) { --n: 1; } .path li:nth-child(3) { --n: 2; } .path li:nth-child(4) { --n: 3; }
+@keyframes hop { 40% { transform: translateY(-6px); } }
+.autos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px clamp(28px, 4vw, 64px); margin-top: clamp(40px, 4.5vw, 64px); }
+.autos > li { display: grid; grid-template-rows: subgrid; grid-row: span 4; row-gap: 12px; justify-items: start; }
+.autos h3 { font-size: 27px; }
+.autos p { font-size: 17px; line-height: 1.5; color: #45464d; text-wrap: pretty; }
+.autos .key { margin-top: 10px; }
+.key .ball { width: 17px; height: 17px; margin-left: -4px; transition: transform .5s var(--ease); }
+@media (hover: hover) { .key:hover .ball { transform: translateX(4px) rotate(120deg); } }
+
+.drona { background: var(--blue); color: #fff; padding-block: clamp(64px, 7vw, 110px); --ball-blue: var(--ball-yellow); }
+.drona ::selection { background: #fff; color: var(--blue); }
+.drona .flow { --ball-blue: radial-gradient(circle at 36% 28%, #fff 0 4%, #6d80ff 14%, #1433ff 46%, #0a1c9c 100%); }
+.drona :focus-visible { outline-color: var(--yellow); }
+.flow :focus-visible { outline-color: var(--blue); }
+.prompts button[aria-pressed="true"]:focus-visible { outline-color: var(--ink); }
+.veda-head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 20px clamp(40px, 5vw, 88px); align-items: end; margin-top: clamp(40px, 5vw, 72px); }
+.veda-head p { max-width: 46ch; text-wrap: pretty; }
+.veda-head.os { margin-top: clamp(90px, 10vw, 150px); }
+.clip { position: relative; margin: clamp(32px, 3.5vw, 52px) 0 0; }
+.clip video { display: block; width: 100%; height: auto; border-radius: 22px; background: #0b0d14; box-shadow: -14px 22px 36px -8px #00083c80; cursor: pointer; }
+.clip button { position: absolute; right: 18px; bottom: 50px; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; color: #fff; background: #17140cb8; transition: background .2s, transform .16s var(--ease); }
+.clip button:active { transform: scale(.94); }
+@media (hover: hover) { .clip button:hover { background: #17140c; } }
+.clip figcaption { height: 32px; padding-top: 10px; font-size: 14px; line-height: 22px; color: #ffffffc9; }
+.veda { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px clamp(40px, 5vw, 88px); margin-top: clamp(56px, 7vw, 100px); align-items: center; }
+.veda > div:first-child h3 { font-size: clamp(30px, 3.2vw, 46px); }
+.veda > div:first-child h3 + p { margin-top: 24px; max-width: 46ch; text-wrap: pretty; }
+.numbers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px clamp(28px, 4vw, 64px); margin-top: clamp(64px, 7vw, 100px); }
+.numbers strong { display: block; font-size: clamp(48px, 5vw, 76px); font-stretch: 112%; font-weight: 600; letter-spacing: -.05em; line-height: 1; margin-bottom: 10px; }
+.numbers p { font-size: 17px; max-width: 32ch; text-wrap: pretty; }
+.marbles { height: 72px; max-width: 326px; display: grid; grid-template-columns: repeat(10, 28px); gap: 5px; align-content: end; margin-bottom: 26px; }
+.marbles i { width: 28px; height: 28px; box-shadow: -3px 5px 5px #00083c66; position: relative; }
+.marbles i[data-gone="true"] { transition: transform .8s calc(var(--i) * 45ms) cubic-bezier(.5, 0, .9, .6), opacity .3s calc(var(--i) * 45ms + .5s); }
+.marbles[data-seen="true"] i[data-gone="true"] { transform: translateY(60px) scale(.7); opacity: 0; }
+.marbles:not(.race) { background: radial-gradient(circle, #ffffff38 0 4px, #0000 4.6px) 0 100% / 33px 33px no-repeat; background-repeat: repeat-x; background-position: -2.5px 100%; }
+.marbles[data-many="true"] { background-repeat: repeat; }
+.marbles.crowd { grid-template-columns: repeat(14, 12px); gap: 3px; background: none; }
+.crowd i { width: 12px; height: 12px; box-shadow: none; opacity: 0; transform: translateY(-40px); }
+.crowd[data-seen="true"] i { opacity: 1; transform: none; transition: transform .5s calc((70 - var(--i)) * 12ms) var(--ease), opacity .2s calc((70 - var(--i)) * 12ms); }
+.marbles.race { display: block; position: relative; }
+.race i { position: absolute; left: 0; bottom: 0; animation: race 2.4s linear infinite paused; }
+.race i:first-child { bottom: 38px; animation-duration: 1.2s; }
+.race[data-seen="true"] i { animation-play-state: running; }
+.race::before { content: ""; position: absolute; inset: auto 0 -3px; width: min(320px, 100%); height: 41px; border: solid #ffffff73; border-width: 2.5px 0; }
+@keyframes race { from { transform: translateX(0); opacity: 0; } 8%, 92% { opacity: 1; } to { transform: translateX(min(292px, 74vw)); opacity: 0; } }
+
+.first-job { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px clamp(40px, 5vw, 88px); padding-block: clamp(56px, 6vw, 88px); align-items: center; }
+.first-job > p { font-size: clamp(19px, 1.7vw, 24px); line-height: 1.4; font-weight: 500; letter-spacing: -.015em; text-wrap: pretty; }
+.first-job .job-head { align-items: center; }
+
+@media (max-width: 899px) {
+  .veda, .veda-head, .autos, .numbers, .first-job { grid-template-columns: minmax(0, 1fr); }
+  .job-head { font-size: 14px; }
+  .job-head .logo { height: 40px; max-width: 150px; }
+  .clip button { right: 12px; bottom: 44px; width: 44px; height: 44px; }
+  .autos { gap: 44px; }
+  .autos > li { grid-template-rows: none; grid-row: auto; }
+  .numbers { gap: 44px; }
+}
